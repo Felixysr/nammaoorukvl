@@ -1,0 +1,12 @@
+[build]
+  # Netlify will use this command to build the project
+  command = "pnpm run build"
+  
+  # This is the directory Netlify will serve (matches your Vite config)
+  publish = "dist/public"
+
+# This handles client-side routing for the React SPA
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

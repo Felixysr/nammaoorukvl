@@ -1,0 +1,141 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --radius: 1.25rem;
+
+  --brand-ink: #08101b;
+  --brand-primary: #c95f37;
+  --brand-primary-soft: rgba(201, 95, 55, 0.12);
+  --brand-secondary: #178c93;
+  --brand-accent: #7a8f47;
+  --brand-highlight: #ffbf49;
+  --surface-soft: #f6f3ec;
+  --surface-dark: #0f1b2d;
+
+  --background: #f7f4ee;
+  --foreground: #152235;
+  --card: #ffffff;
+  --card-foreground: #152235;
+  --popover: #ffffff;
+  --popover-foreground: #152235;
+  --primary: #c95f37;
+  --primary-foreground: #ffffff;
+  --secondary: #e9eef5;
+  --secondary-foreground: #152235;
+  --muted: #eef2f6;
+  --muted-foreground: #5a6575;
+  --accent: #ffbf49;
+  --accent-foreground: #08101b;
+  --destructive: #d64d4d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(21, 34, 53, 0.1);
+  --input: rgba(255, 255, 255, 0.9);
+  --ring: rgba(255, 191, 73, 0.55);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Inter", sans-serif;
+    background-image:
+      radial-gradient(circle at top left, rgba(255, 191, 73, 0.08), transparent 24%),
+      radial-gradient(circle at bottom right, rgba(23, 140, 147, 0.08), transparent 28%);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: "Poppins", sans-serif;
+  }
+
+  .font-tamil {
+    font-family: "Noto Serif Tamil", serif;
+  }
+
+  body,
+  button,
+  input,
+  textarea {
+    letter-spacing: -0.01em;
+  }
+
+  a,
+  button,
+  input,
+  textarea,
+  select {
+    transition:
+      background-color 200ms ease,
+      border-color 200ms ease,
+      color 200ms ease,
+      box-shadow 200ms ease,
+      transform 200ms ease;
+  }
+}
+
+@layer components {
+  .section-orb {
+    position: absolute;
+    width: 18rem;
+    height: 18rem;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(255, 191, 73, 0.18), transparent 68%);
+    filter: blur(10px);
+    pointer-events: none;
+  }
+}
+
+@layer utilities {
+  @keyframes floatY {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .animate-float {
+    animation: floatY 6s ease-in-out infinite;
+  }
+}
